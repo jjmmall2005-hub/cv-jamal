@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السيرة الذاتية - جمال الجحدلي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap');
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background-color: #f2f6fb;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+
+    .cv-container {
+      width: 380px;
+      margin: 50px auto;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cv-container:hover {
+      transform: translateY(-3px);
+    }
+
+    /* --- Header --- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: linear-gradient(135deg, #005b96, #009fe3);
+      color: #fff;
+    }
+
+    .header .info {
+      flex: 1;
+    }
+
+    .header .info h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .header .info p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .profile-pic {
+      width: 70px;
+      height: 70px;
+      background-color: #fff;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background-image: url('https://cdn-icons-png.flaticon.com/512/149/149071.png');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* --- Sections --- */
+    .section {
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .section h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #005b96;
+    }
+
+    .section p {
+      color: #333;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* --- Buttons --- */
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 15px 20px;
+    }
+
+    .nav-buttons button {
+      background-color: #e8f3fb;
+      border: 2px solid #bcdff9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #005b96;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #d3eafd;
+      transform: scale(1.05);
+    }
+
+    .nav-buttons i {
+      font-size: 16px;
+    }
+
+    /* --- Content Area --- */
+    .content {
+      padding: 20px;
+      min-height: 130px;
+      transition: all 0.3s ease-in-out;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .content h4 {
+      color: #005b96;
+      margin-bottom: 8px;
+    }
+
+    .content ul {
+      margin: 0;
+      padding-right: 20px;
+    }
+
+    .content li {
+      margin-bottom: 5px;
+    }
+
+    /* --- Social Links --- */
+    .social-links a {
+      display: block;
+      margin-bottom: 8px;
+      color: #005b96;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #009fe3;
+    }
+  </style>
+
+  <!-- مكتبة الأيقونات -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <div class="cv-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="info">
+        <h2>جمال الجحدلي</h2>
+        <p>تخصص تفاعل الإنسان مع الحاسب - جامعة أم القرى</p>
+      </div>
+      <div class="profile-pic"></div>
+    </div>
+
+    <!-- نبذة عامة -->
+    <div class="section">
+      <h3>نبذة عامة</h3>
+      <p>
+        طالب في جامعة أم القرى متخصص في تفاعل الإنسان مع الحاسب. 
+        أسعى إلى تصميم حلول تفاعلية تعزز تجربة المستخدم وتدمج التقنية مع الإبداع.
+      </p>
+    </div>
+
+    <!-- الأزرار -->
+    <div class="nav-buttons">
+      <button onclick="showContent('info')"><i class="fas fa-user"></i>المعلومات</button>
+      <button onclick="showContent('edu')"><i class="fas fa-graduation-cap"></i>التعليم</button>
+      <button onclick="showContent('skills')"><i class="fas fa-tools"></i>المهارات</button>
+      <button onclick="showContent('projects')"><i class="fas fa-project-diagram"></i>المشاريع</button>
+      <button onclick="showContent('contact')"><i class="fas fa-envelope"></i>التواصل</button>
+    </div>
+
+    <!-- المحتوى المتغير -->
+    <div class="content" id="content-box">
+      <p>اختر قسم من الأزرار بالأعلى لعرض المحتوى.</p>
+    </div>
+  </div>
+
+  <script>
+    function showContent(section) {
+      const box = document.getElementById("content-box");
+      let html = "";
+
+      switch (section) {
+        case "info":
+          html = `
+            <h4>المعلومات الشخصية</h4>
+            <p>
+              الاسم: جمال الجحدلي<br>
+              العمر: 25 سنة<br>
+              البريد الإلكتروني: jamal@email.com<br>
+              المدينة: مكة المكرمة
+            </p>`;
+          break;
+
+        case "edu":
+          html = `
+            <h4>التعليم</h4>
+            <p>
+              جامعة أم القرى<br>
+              بكالوريوس تفاعل الإنسان مع الحاسب<br>
+              متوقع التخرج: 2025
+            </p>`;
+          break;
+
+        case "skills":
+          html = `
+            <h4>المهارات</h4>
+            <ul>
+              <li>تصميم واجهات المستخدم (UI Design)</li>
+              <li>تحليل تجربة المستخدم (UX Research)</li>
+              <li>HTML / CSS / JavaScript</li>
+              <li>النمذجة الأولية (Prototyping)</li>
+            </ul>`;
+          break;
+
+        case "projects":
+          html = `
+            <h4>المشاريع</h4>
+            <p>
+              - لوحة معلومات أكاديمية لعميد الكلية.<br>
+              - موقع إلكتروني للطلاب الباحثين عن وظائف.<br>
+              - تطبيق لإدارة المشاريع الطلابية بواجهة تفاعلية.
+            </p>`;
+          break;
+
+        case "contact":
+          html = `
+            <h4>التواصل</h4>
+            <div class="social-links">
+              <a href="mailto:jamal@email.com"><i class="fas fa-envelope"></i> البريد الإلكتروني</a>
+              <a href="tel:+966500000000"><i class="fas fa-phone"></i> 0500000000</a>
+              <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i> تويتر</a>
+              <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i> لينكدإن</a>
+            </div>`;
+          break;
+      }
+
+      box.innerHTML = html;
+      box.style.opacity = 0;
+      setTimeout(() => {
+        box.style.opacity = 1;
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
